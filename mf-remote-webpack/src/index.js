@@ -1,0 +1,2 @@
+import("./bootstrap");
+// Why the bootstrap.jsx + async import('./bootstrap') split? This is a real Module Federation requirement, not a style choice. Shared dependencies (React) need to be negotiated between host and remote before your actual app code runs, and that negotiation itself is async. Wrapping your real entry point in a dynamic import() gives Webpack the chance to do that negotiation first. Skipping this causes the classic "Shared module is not available for eager consumption" error — a very commonly-asked debugging question.
